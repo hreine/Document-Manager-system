@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{04FE045C-C6B6-4A75-B4BF-987FC5030408}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="DMS.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\DMSmob\DmsMob.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="DMS">
+        <MSBuild Projects="DMS.dproj"/>
+    </Target>
+    <Target Name="DMS:Clean">
+        <MSBuild Projects="DMS.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DMS:Make">
+        <MSBuild Projects="DMS.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DmsMob">
+        <MSBuild Projects="..\DMSmob\DmsMob.dproj"/>
+    </Target>
+    <Target Name="DmsMob:Clean">
+        <MSBuild Projects="..\DMSmob\DmsMob.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DmsMob:Make">
+        <MSBuild Projects="..\DMSmob\DmsMob.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="DMS;DmsMob"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="DMS:Clean;DmsMob:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="DMS:Make;DmsMob:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

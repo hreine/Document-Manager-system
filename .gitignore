@@ -1,0 +1,27 @@
+# Archivos generados por Delphi IDE
+__history/
+__recovery/
+*.identcache
+*.dcu
+*.dcp
+*.bpl
+*.dres
+*.obj
+*.exe
+*.dll
+*.map
+*.tds
+*.bak
+*.cfg
+*.local
+*.vlb
+*.stat
+*.tvsconfig
+Win32/
+Win64/
+
+# Archivos de configuración
+dms.ini
+
+# Archivos generados por Gemini
+GEMINI.md
