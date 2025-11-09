@@ -75,6 +75,3 @@ Para compilar y ejecutar este proyecto, necesitarás:
 
 Este proyecto está bajo la Licencia MIT. Consulta el archivo `LICENSE` para más detalles.
 
-## Autor
-
-*   **[Tu Nombre]** - *Desarrollador Principal* - [tu-usuario](https://github.com/tu-usuario)
