@@ -334,7 +334,7 @@ begin
     Result := inifile.ReadString('Configuracion',Value,'');
 
     if Result = '' then
-      raise Exception.Create('Error al Leer el Parámetro de Configuración de Archivo de Inicio [' + Value + ']');    
+      raise Exception.Create('Error al Leer el ParÃ¡metro de ConfiguraciÃ³n de Archivo de Inicio [' + Value + ']');    
   except
     inifile.Free;
     raise;
@@ -343,8 +343,8 @@ end;
 
 procedure AjustarPantalla(p_Forma: TForm);
 const
-  Ancho = 1024; // Ancho del diseño
-  Alto = 768; // Alto del diseño
+  Ancho = 1024; // Ancho del diseÃ±o
+  Alto = 768; // Alto del diseÃ±o
 begin
   p_Forma.Scaled := True;
   p_Forma.AutoScroll := False;
@@ -357,20 +357,6 @@ begin
     p_Forma.ScaleBy(Screen.Width, Ancho);
   end;
 end;
-
-
-       {
-function Encriptar(p_cadena: string): string;
-begin
-  try
-    Result := ResiduoSHA512(p_cadena);
-  except on E: Exception do
-      //raise Exception.Create('Se generó el Error [' + E.Message + '] al encriptar');
-     // GuardarLogErrores(E.Message, 'Se generó Error al Encriptar', 'uFunciones Encriptar', True);
-  end;
-end;
-      }
-
 
 
 function LocalIp: string;
@@ -463,7 +449,7 @@ begin
   except on E: Exception do
     begin
       //Result := True;
-      raise Exception.Create('Se generó el Error [' + E.Message + '] al buscar en la grilla: ' + p_grilla.Name);
+      raise Exception.Create('Se generÃ³ el Error [' + E.Message + '] al buscar en la grilla: ' + p_grilla.Name);
     end;
   end;
 end;
@@ -492,7 +478,7 @@ begin
     p_numero := Trim(p_numero);
     if p_numero = '' then
     begin
-      p_TxtError := 'Digite el numero de identificación';
+      p_TxtError := 'Digite el numero de identificaciÃ³n';
       Abort;
     end;
     with p_Cds do
@@ -504,14 +490,14 @@ begin
       if not IsEmpty then
         Result := True
       else
-        p_TxtError := 'No se encontró persona identificada con ' + p_descID + ' número [' + p_numero + ']';
+        p_TxtError := 'No se encontrÃ³ persona identificada con ' + p_descID + ' nÃºmero [' + p_numero + ']';
     end;
   except on E: Exception do
     begin
       if p_TxtError = '' then
       begin
         p_TxtError := E.Message;
-        p_TxtError := 'Se generó Error al Buscar el Tercero: ' + p_numero;
+        p_TxtError := 'Se generÃ³ Error al Buscar el Tercero: ' + p_numero;
       end;
       //GuardarLogErrores(E.Message, p_TxtError, 'uFunciones BuscarTercero', False);
     end;
@@ -566,80 +552,7 @@ begin
   end;
 end;
 
-{
-function ExtraerCodigo(p_cadena: string): integer;
-var
-  i, j, a: integer;
-  finanalisis: boolean;
-begin
-  try
-    Result := -1;
-    i := 1;
-    //finanalisis := False;
-    if IsNumerico(p_cadena) then
-    begin
-      Result := StrToInt(p_cadena);
-    end
-    else
-    begin
-      for j := Length(p_cadena) downto i do
-      begin
-        if StrScan('0123456789', p_cadena[j]) <> nil then
-        begin
-          if StrToInt(p_cadena[j]) <> 0 then
-          begin
-            if StrScan('0123456789', p_cadena[j - 1]) = nil then
-            begin
-              finanalisis := True;
-              for a := j - 1 downto i do
-              begin
-                if StrScan('0123456789', p_cadena[a]) <> nil then
-                begin
-                  if StrToInt(p_cadena[a]) <> 0 then
-                  begin
-                    finanalisis := False;
-                    Break;
-                  end;
-                end;
-              end;
-              if finanalisis then
-              begin
-                Result := StrToInt(Copy(p_cadena, j, Length(p_cadena)));
-                Break;
-              end;
-            end
-            else
-            begin
-              if StrToInt(p_cadena[j - 1]) = 0 then
-              begin
-                finanalisis := True;
-                for a := j - 1 downto i do
-                begin
-                  if StrScan('0123456789', p_cadena[a]) <> nil then
-                  begin
-                    if StrToInt(p_cadena[a]) <> 0 then
-                    begin
-                      finanalisis := False;
-                      Break;
-                    end;
-                  end;
-                end;
-                if finanalisis then
-                begin
-                  Result := StrToInt(Copy(p_cadena, j - 1, Length(p_cadena)));
-                  Break;
-                end;
-              end;
-            end;
-          end;
-        end;
-      end;
-    end;
-  except on E: Exception do
-      raise Exception.Create('La parametrización del rango no es válida');
-  end;
-end;
-}
+
 
 function IncrementarCodigo(p_cadena: string; p_consec: integer): string;
 var
@@ -663,7 +576,7 @@ begin
   except on E: Exception do
     begin
       Result := -1;
-      //GuardarLogErrores(E.Message, 'Se generó Error al extraer Cliente GP.', 'uFunciones ExtraerClienteGP', True);
+      //GuardarLogErrores(E.Message, 'Se generÃ³ Error al extraer Cliente GP.', 'uFunciones ExtraerClienteGP', True);
     end;
   end;
 end;
@@ -689,71 +602,6 @@ end;
 
 
 
-{
-function GuardarLogErrores(p_error, p_errorc, p_forma: string; p_show: Boolean): Boolean;
-var
-  f: TextFile;
-  a, m, d: Word;
-  aaaa, mm, dd: string;
-begin
-  Result := False;
-  try
-    // Guardar el error en el log de la base de datos
-    try
-      if dmConexion = nil then
-        Application.CreateForm(TdmConexion,dmConexion);
-
-      dmConexion.sckPrincipal.AppServer.RegistrarLogError(VarSesion.Usuario,
-        VarSesion.IDSesion, p_forma, p_error, p_errorc);
-    finally
-
-    end;
-    aaaa := '';
-    mm := '';
-    dd := '';
-    DecodeDate(Date, a, m, d);
-    aaaa := IntToStr(a);
-    if m <= 9 then
-      mm := '0' + IntToStr(m)
-    else
-      mm := IntToStr(m);
-    if d <= 9 then
-      dd := '0' + IntToStr(d)
-    else
-      dd := IntToStr(d);
-
-    if not DirectoryExists('C:\Orion 2008\LogOrion') then
-      if not CreateDir('C:\Orion 2008\LogOrion') then
-        raise Exception.Create('Imposible crear C:\Orion 2008\LogOrion');
-    if not FileExists('C:\Orion 2008\LogOrion\LogOrion' + aaaa + mm + dd + '.txt') then
-    begin
-      AssignFile(f, 'C:\Orion 2008\LogOrion\LogOrion' + aaaa + mm + dd + '.txt');
-      Rewrite(f);
-    end
-    else
-    begin
-      AssignFile(f, 'C:\Orion 2008\LogOrion\LogOrion' + aaaa + mm + dd + '.txt');
-      Append(f);
-    end;
-    try
-      p_forma := StringReplace(p_forma, 'Thomas Express - ', '', [rfReplaceAll, rfIgnoreCase]);
-      Writeln(f, 'Usuario: ' + VarSesion.Usuario + ' -  Fecha: ' + DateTimeToStr(Now()) + ' - Error Interno: ' + p_error + ' - Error Cliente: ' + p_errorc + ' - Forma: ' + p_forma);
-    finally
-      begin
-        CloseFile(f);
-        if p_show then
-          raise Exception.Create(p_errorc);
-      end;
-    end;
-  except on E: Exception do
-    begin
-      // CloseFile(f);
-      if p_show then
-        raise Exception.Create(E.Message);
-    end;
-  end;
-end;
- }
 
 function SortCustomClientDataSet(DataSet: TClientDataSet; const FieldName: string): Boolean;
 var
@@ -831,7 +679,7 @@ begin
       ss := IntToStr(s);
     Result := y + ms + ds + hs + mns + ss;
   except on E: Exception do
-      raise Exception.Create('Se generó el error [' + E.Message + '] al decodificar la fecha');
+      raise Exception.Create('Se generÃ³ el error [' + E.Message + '] al decodificar la fecha');
   end;
 end;
 
@@ -854,59 +702,12 @@ begin
   except on E: Exception do
     begin
       if p_TxtError = '' then
-        p_TxtError := 'Se Generó Error al Verificar si el Correo es Valido.';
+        p_TxtError := 'Se GenerÃ³ Error al Verificar si el Correo es Valido.';
     end;
   end;
 end;
 
-{
-function EnviarEmail(p_de, p_para, p_copia, p_copiaOculta, p_asunto, p_adjunto: string; p_mensaje: TMemo; p_confirmacion: Boolean; out p_TxtError: string): Boolean;
-var
-  IdSMTP: TIdSMTP;
-  IdMessage: TIdMessage;
-begin
-  Result := False;
-  try
-    IdSMTP := TIdSMTP.Create(nil);
-    IdMessage := TIdMessage.Create(nil);
-    //IdSMTP.Host := 'mail.tgexpress.com.co';
-    IdSMTP.Host := 'COBOG10-01-013.thomasgreg.com';
-    IdSMTP.Port := 25;
-    IdSMTP.Username := 'Webserver.tgexpress@thomasgreg.com';
-    IdSMTP.Password := 'n6gThn9O3z';
-    if not IdSMTP.Connected then
-      IdSMTP.Connect;
-    IdMessage.From.Address := 'no.reply@thomasgreg.com';
-    IdMessage.From.Name := 'Administrador TGTrazer';
-    IdMessage.Body := p_mensaje.Lines;
-    IdMessage.Subject := p_asunto;
-    IdMessage.Date := Fecha;
-    IdMessage.Priority := mpHighest;
-    IdMessage.Recipients.EMailAddresses := p_para;
-    if p_copia <> '' then
-      IdMessage.ccList.EMailAddresses := p_copia;
-    if p_copiaOculta <> '' then
-      IdMessage.BccList.EMailAddresses := p_copiaOculta;
-    // Pedir Confirmacion de entrega mensaje
-    if p_confirmacion then
-      IdMessage.ReceiptRecipient.Address := p_de;
-    //adjuntos
-    if p_adjunto <> '' then
-      TIdAttachmentFile.Create(IdMessage.MessageParts, p_adjunto);
-    IdSMTP.Send(IdMessage);
-    IdSMTP.Disconnect;
-    IdSMTP.Destroy;
-    IdMessage.Destroy;
-    Result := True;
-  except on E: Exception do
-    begin
-      if p_TxtError = '' then
-        p_TxtError := 'Se genero Error al Enviar E-Mail.';
-      GuardarLogErrores(E.Message, p_TxtError, 'Ufunciones EnviarEmail', False)
-    end;
-  end;
-end;
-}
+
 
 procedure Resume(p_sckclt: TClientSocket; p_id: integer);
 begin
@@ -1319,14 +1120,14 @@ begin
     begin
       if ofExtensionDifferent in sdRuta.Options then
       begin
-        p_TxtError := 'El Archivo Seleccionado no es de extensión .' + p_tipoArchivo;
+        p_TxtError := 'El Archivo Seleccionado no es de extensiÃ³n .' + p_tipoArchivo;
         Result := False;
       end
       else
         p_rutaArchivo := sdRuta.FileName
     end
     else
-      p_TxtError := 'No se Seleccionó una Ruta para Guardar el Archivo';
+      p_TxtError := 'No se SeleccionÃ³ una Ruta para Guardar el Archivo';
 
     sdRuta.Free;
   except on E:Exception do
@@ -1368,14 +1169,14 @@ begin
     begin
       if ofExtensionDifferent in sdRuta.Options then
       begin
-        p_TxtError := 'El Archivo Seleccionado no es de extensión .' + p_tipoArchivo;
+        p_TxtError := 'El Archivo Seleccionado no es de extensiÃ³n .' + p_tipoArchivo;
         Result := False;
       end
       else
         p_rutaArchivo := sdRuta.FileName
     end
     else
-      p_TxtError := 'No se Seleccionó una Ruta para Guardar el Archivo';
+      p_TxtError := 'No se SeleccionÃ³ una Ruta para Guardar el Archivo';
 
     sdRuta.Free;
   except on E:Exception do
@@ -1503,17 +1304,17 @@ begin
       begin
         if infoUsuario.Disabled then
         begin
-          Mensaje := 'EL Usuario [' + Usuario + '] está Deshabilitado en el Dominio [' + Dominio + ']';
+          Mensaje := 'EL Usuario [' + Usuario + '] estÃ¡ Deshabilitado en el Dominio [' + Dominio + ']';
           Exit;
         end;
         if infoUsuario.LockedOut then
         begin
-          Mensaje := 'EL Usuario [' + Usuario + '] está Bloqueado en el Dominio [' + Dominio + ']';
+          Mensaje := 'EL Usuario [' + Usuario + '] estÃ¡ Bloqueado en el Dominio [' + Dominio + ']';
           Exit;
         end;
         if infoUsuario.Password.Expired then
         begin
-          Mensaje := 'EL Usuario [' + Usuario + '] Tiene la Contraseña Expirada en el Dominio [' + Dominio + ']';
+          Mensaje := 'EL Usuario [' + Usuario + '] Tiene la ContraseÃ±a Expirada en el Dominio [' + Dominio + ']';
           Exit;
         end;
 
@@ -1561,7 +1362,7 @@ begin
     strSeparador := #39;
 
   if Busqueda = '' then
-    raise Exception.Create('Debe Especificar uno o mas Valores para la Búsqueda de Coincidencias');
+    raise Exception.Create('Debe Especificar uno o mas Valores para la BÃºsqueda de Coincidencias');
   
   Lista := TStringList.Create;
   try
@@ -1586,13 +1387,13 @@ begin
   try
     Result := SHA512DigestToHexA(CalcSHA512(pCadena));
   except on E: Exception do
-    GuardarLogErrores(E.Message, 'Se generó Error al Encriptar', 'uFunciones.SHA512Digest', True);
+    GuardarLogErrores(E.Message, 'Se generÃ³ Error al Encriptar', 'uFunciones.SHA512Digest', True);
   end;
 end;
 
 
 
-//Función encargada de copiar el archivo al servidor FTP.
+//FunciÃ³n encargada de copiar el archivo al servidor FTP.
 procedure CopiarArchivoServidorFTP(Archivo, Ruta: string);
 var
   lF: file of byte;
@@ -1747,4 +1548,5 @@ end;
 
 
 end.
+
 
